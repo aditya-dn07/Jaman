@@ -46,7 +46,7 @@
 .chapter-index input:checked + .chapter-selector { background:var(--button-face); color:var(--button-ink); border-color:var(--fired-clay); }
 .chapter-index input:focus-visible + .chapter-selector { outline:2px solid currentColor; outline-offset:-5px; }
 
-.programme { background:var(--fired-clay); color:var(--udaipur-ivory); padding:clamp(43px,5.2vw,86px) var(--gutter); }
+.programme { --programme-bg:var(--garden-green); background:var(--programme-bg); color:var(--udaipur-ivory); padding:clamp(43px,5.2vw,86px) var(--gutter); }
 .evening-programme { width:min(100%,1380px); margin:auto; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(294px,.87fr); gap:clamp(24px,3.4vw,58px); align-items:center; }
 .concert-scene { position:relative; isolation:isolate; min-height:clamp(475px,34vw,580px); display:flex; align-items:end; background:var(--garden-green); }
 .concert-photo { position:absolute; z-index:-2; inset:0 0 18%; }
@@ -67,7 +67,7 @@
 .ticket-list h3 { color:var(--garden-green); font-size:clamp(1.85rem,2.35vw,2.8rem); line-height:1; font-weight:500; }
 .ticket-list p { margin:6px auto 0; max-width:34ch; color:var(--garden-green); font-size:.94rem; line-height:1.45; }
 .ticket-booking { position:relative; margin:15px calc(-1 * clamp(20px,2.6vw,42px)) 0; padding:18px 18px 23px; border-top:1px dashed var(--fired-clay); }
-.ticket-booking::before,.ticket-booking::after { content:""; position:absolute; top:-8px; width:16px; height:16px; border-radius:50%; background:var(--fired-clay); }
+.ticket-booking::before,.ticket-booking::after { content:""; position:absolute; top:-8px; width:16px; height:16px; border-radius:50%; background:var(--programme-bg); }
 .ticket-booking::before { left:-8px; }
 .ticket-booking::after { right:-8px; }
 .ticket-booking .schedule-link { margin:0; }

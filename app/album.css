@@ -1,7 +1,7 @@
 .photo-album {
   padding:clamp(44px,5vw,78px) var(--gutter) clamp(56px,6vw,94px);
   border-top:1px solid var(--line);
-  background:var(--udaipur-ivory);
+  background:color-mix(in srgb, var(--fired-clay) 34%, var(--udaipur-ivory));
   color:var(--garden-green);
 }
 .album-heading { display:flex; justify-content:space-between; align-items:center; gap:22px; margin-bottom:22px; }

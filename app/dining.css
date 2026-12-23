@@ -136,22 +136,18 @@
 .last-table {
   position:relative; isolation:isolate; display:grid; place-items:center;
   padding:clamp(96px,8.5vw,148px) var(--gutter) clamp(58px,5.5vw,92px);
-  color:var(--udaipur-ivory); background:var(--fired-clay);
+  color:var(--garden-green); background:color-mix(in srgb,var(--fired-clay) 32%,var(--udaipur-ivory));
 }
-.night-panorama { position:absolute; inset:0; z-index:-2; }
+.night-panorama {
+  position:absolute; inset:0; z-index:-1; opacity:.64;
+  mask-image:radial-gradient(ellipse 55% 110% at 50% 56%,transparent 14%,rgb(0 0 0 / .12) 48%,black 100%);
+}
 .night-panorama img { object-position:50% 46%; }
-.last-table::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:
-    radial-gradient(ellipse 50% 85% at 50% 63%,color-mix(in srgb, var(--garden-green) 77%, transparent) 0%,color-mix(in srgb, var(--garden-green) 50%, transparent) 46%,transparent 100%),
-    linear-gradient(0deg,color-mix(in srgb, var(--garden-green) 45%, transparent),transparent 58%),
-    color-mix(in srgb,var(--fired-clay) 5%,transparent);
-}
 .last-invite { width:100%; text-align:center; }
-.last-invite .eyebrow { color:var(--udaipur-ivory); justify-content:center; margin:0 0 18px; }
+.last-invite .eyebrow { color:inherit; justify-content:center; margin:0 0 18px; }
 .last-invite h2 { margin:0 auto; max-width:none; font-size:clamp(3.4rem,5.1vw,5.5rem); font-weight:500; line-height:.96; }
-.last-invite h2 em { display:block; margin-top:.04em; color:var(--udaipur-ivory); font-weight:400; }
-.last-invite .intro { color:var(--udaipur-ivory); margin:20px auto 0; max-width:53ch; text-wrap:balance; }
+.last-invite h2 em { display:block; margin-top:.04em; font-weight:400; }
+.last-invite .intro { margin:20px auto 0; max-width:53ch; text-wrap:balance; }
 .last-invite .actions { justify-content:center; margin-top:24px; }
 @media (max-width:900px) {
   .visit-information { grid-template-columns:1fr; }
@@ -191,11 +187,8 @@
   .visit-information { grid-template-columns:1fr 1fr; gap:15px; font-size:.86rem; }
   .visit-address .button { padding-inline:12px; }
   .last-table { padding:clamp(118px,25vw,155px) 20px 48px; }
+  .night-panorama { mask-image:linear-gradient(to bottom,black, rgb(0 0 0 / .14) 30%,transparent 60%,rgb(0 0 0 / .08)); }
   .night-panorama img { object-position:16% 50%; }
-  .last-table::before {
-    background:linear-gradient(0deg,color-mix(in srgb, var(--garden-green) 90%, transparent) 0%,color-mix(in srgb, var(--garden-green) 68%, transparent) 39%,color-mix(in srgb, var(--garden-green) 42%, transparent) 66%,transparent 92%),
-      color-mix(in srgb,var(--fired-clay) 5%,transparent);
-  }
   .last-invite h2 { font-size:clamp(2.1rem,9.4vw,3.7rem); }
   .last-invite .intro { max-width:39ch; margin-top:16px; }
   .last-invite .actions { gap:9px; margin-top:20px; }

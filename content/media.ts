@@ -20,12 +20,6 @@ export const openingFilms = {
   },
 } satisfies Record<"landscape" | "portrait", Film>;
 
-export const doorway = {
-  entrance: "/media/entry-panorama.webp",
-  mobileEntrance: "/media/entry-panorama-small.webp",
-  courtyard: "/media/garden-table.webp",
-};
-
 export const films = {
   welcome: {
     label: "Courtyard video",

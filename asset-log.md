@@ -8,15 +8,15 @@ The family album and events programme use three stills from Jaman’s original r
 | `family-film-recipe.webp` | [Jaman’s Lagan Seekh reel](https://www.instagram.com/reel/Df13j1FPuHB/) | 12.88 s, preparing the mixture |
 | `numaish-courtyard-performance.webp` | [Jaman’s Numaish reel](https://www.instagram.com/reel/Dg-CGPnBBA4/) | 13.19 s, musicians performing beneath the lights |
 
-Website photographs were converted to WebP and capped at 1920 × 1280 where needed. The original logo is byte-for-byte unchanged. The two garden-motion files belong to the previous homepage. The courtyard homepage uses the photographic entrance and original restaurant footage listed below.
+Website photographs were converted to WebP and capped at 1920 × 1280 where needed. The original logo is byte-for-byte unchanged. The two garden-motion files belong to the previous homepage. The courtyard homepage uses the photographs and original restaurant footage listed below.
 
 | File in public/media | Source | Notes |
 | --- | --- | --- |
 | `jaman-logo.png` | [Source](https://jaman.in/images/logo.png) | Original transparent wordmark, 1128 × 424 |
 | `garden-entrance.webp` | [Source](https://jaman.in/images/main-slider/slider-1.jpg) | Official website photograph |
-| `gate-floral-carving.webp` | [Entrance photograph](https://jaman.in/images/main-slider/slider-1.jpg) | A 106 × 34 px crop of the floral carving above the door, used across the hero lintel |
-| `gate-jamb-carving.webp` | [Entrance photograph](https://jaman.in/images/main-slider/slider-1.jpg) | A 24 × 117 px crop of the left doorpost, used along the sides of the hero |
-| `garden-entrance-mobile.webp` | [Source](https://jaman.in/images/main-slider/slider-1.jpg) | Portrait crop for the mobile poster |
+| `gate-floral-carving.webp` | [Entrance photograph](https://jaman.in/images/main-slider/slider-1.jpg) | Archived hero border crop, 106 × 34 px, from the floral carving above the door |
+| `gate-jamb-carving.webp` | [Entrance photograph](https://jaman.in/images/main-slider/slider-1.jpg) | Archived hero border crop, 24 × 117 px, from the left doorpost |
+| `garden-entrance-mobile.webp` | [Source](https://jaman.in/images/main-slider/slider-1.jpg) | Archived portrait crop of the entrance |
 | `arches-and-cane.webp` | [Source](https://jaman.in/images/main-slider/slider-3.jpg) | Official website photograph |
 | `dining-room.webp` | [Source](https://jaman.in/images/main-slider/slider-2.jpg) | Official website photograph |
 | `garden-table.webp` | [Source](https://jaman.in/images/resource/about-image-2.jpg) | Official website photograph |
@@ -48,11 +48,11 @@ Website photographs were converted to WebP and capped at 1920 × 1280 where need
 
 ## Courtyard homepage
 
-The hero uses `entry-panorama.webp` (1920 px) and `entry-panorama-small.webp` (1050 px). Both are web exports of `garden-entrance.webp` from the [original entrance photograph](https://jaman.in/images/main-slider/slider-1.jpg). The earlier portrait crop is preserved as `entrance-doorway.webp`. The opening reveals `garden-table.webp` from the website photograph listed above. The logo remains the original file.
+The former entrance view used `entry-panorama.webp` (1920 px) and `entry-panorama-small.webp` (1050 px). Both are web exports of `garden-entrance.webp` from the [original entrance photograph](https://jaman.in/images/main-slider/slider-1.jpg). The earlier portrait crop is preserved as `entrance-doorway.webp`. The logo remains the original file.
 
 | Preserved original | Web assets in public/media | Source | Homepage section |
 | --- | --- | --- | --- |
-| `reference/reels/DhCwMHqBt_w.mp4` | `reels/courtyard-light.mp4` and `reels/courtyard-light.webp` | [Jaman reel](https://www.instagram.com/reel/DhCwMHqBt_w/) | Opening doorway and Meet Jaman |
+| `reference/reels/DhCwMHqBt_w.mp4` | `reels/courtyard-light.mp4` and `reels/courtyard-light.webp` | [Jaman reel](https://www.instagram.com/reel/DhCwMHqBt_w/) | Meet Jaman |
 | `reference/reels/Df13j1FPuHB.mp4` | `reels/family-kitchen.mp4` and `reels/family-kitchen.webp` | [Jaman reel](https://www.instagram.com/reel/Df13j1FPuHB/) | Home-Style Cooking |
 | `reference/reels/DejRMihh73T.mp4` | `reels/garden-tea.mp4` and `reels/garden-tea.webp` | [Jaman reel](https://www.instagram.com/reel/DejRMihh73T/) | Moments of Togetherness |
 | `reference/reels/Dg-CGPnBBA4.mp4` | `reels/music-under-the-trees.mp4` and `reels/music-under-the-trees.webp` | [Jaman reel](https://www.instagram.com/reel/Dg-CGPnBBA4/) | Live Music |

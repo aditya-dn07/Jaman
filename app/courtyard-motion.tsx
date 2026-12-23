@@ -1,17 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { doorway, films, openingFilms, type Film } from "../content/media";
+import { useEffect, useRef } from "react";
+import { openingFilms, type Film } from "../content/media";
 
 const portraitQuery = "(max-width: 760px) and (orientation: portrait)";
 
-function OpeningFilm({ covered }: { covered: boolean }) {
+export function OpeningFilm() {
   const player = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = player.current;
-    if (!video || covered) return;
+    if (!video) return;
     const portrait = matchMedia(portraitQuery);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & {
@@ -52,10 +52,10 @@ function OpeningFilm({ covered }: { covered: boolean }) {
       connection?.removeEventListener?.("change", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [covered]);
+  }, []);
 
   return (
-    <div className="opening-film" aria-hidden={covered || undefined}>
+    <div className="opening-film">
       <picture>
         <source media={portraitQuery} srcSet={openingFilms.portrait.poster} />
         <Image unoptimized src={openingFilms.landscape.poster} width={1276} height={718}
@@ -66,114 +66,6 @@ function OpeningFilm({ covered }: { covered: boolean }) {
         onPlaying={event => { event.currentTarget.dataset.playing = "true"; }}
         onEmptied={event => { delete event.currentTarget.dataset.playing; }}
         onError={event => { delete event.currentTarget.dataset.playing; }} />
-    </div>
-  );
-}
-
-export function EntryVisual() {
-  const picture = useRef<HTMLDivElement>(null);
-  const [choice, setChoice] = useState<"Courtyard" | "Entrance" | null>(null);
-  const [pastOpening, setPastOpening] = useState(false);
-  const entrance = choice ? choice === "Entrance" : pastOpening;
-
-  useEffect(() => {
-    const section = picture.current?.closest("section");
-    if (!section || choice !== null) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setPastOpening(!reduced.matches && entry.boundingClientRect.top < -section.clientHeight * .1);
-      }
-    }, { threshold: [0, .88, .95, 1], rootMargin: "0px 0px 100% 0px" });
-    const refresh = () => { observer.unobserve(section); observer.observe(section); };
-    observer.observe(section);
-    reduced.addEventListener("change", refresh);
-    return () => {
-      observer.disconnect();
-      reduced.removeEventListener("change", refresh);
-    };
-  }, [choice]);
-
-  return (
-    <>
-      <div className="entry-picture" id="entry-view" ref={picture}>
-        <OpeningFilm covered={entrance} />
-        {entrance && <EntryDoors fromScroll={choice === null} />}
-      </div>
-      <fieldset className="entry-views" aria-controls="entry-view">
-        <legend className="sr-only">Choose a view of Jaman</legend>
-        {(["Courtyard", "Entrance"] as const).map(view => (
-          <label key={view}>
-            <input type="radio" name="entry-view" checked={entrance === (view === "Entrance")}
-              onClick={() => setChoice(view)} onChange={() => setChoice(view)} />
-            <span>{view}</span>
-          </label>
-        ))}
-      </fieldset>
-    </>
-  );
-}
-
-function EntryDoors({ fromScroll }: { fromScroll: boolean }) {
-  const stage = useRef<HTMLDivElement>(null);
-  const [showCourtyard, setShowCourtyard] = useState(false);
-  useEffect(() => {
-    const node = stage.current;
-    const section = node?.closest("section");
-    if (!node || !section) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
-    let showingCourtyard = false;
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const distance = -section.getBoundingClientRect().top / section.offsetHeight;
-      const progress = reduced.matches ? 0 : Math.max(0, Math.min(1, (distance - (fromScroll ? .1 : 0)) / .44));
-      node.style.setProperty("--swing", (progress * 82).toFixed(2) + "deg");
-      node.style.setProperty("--light", Math.min(1, progress * 4).toFixed(3));
-      const shouldShow = inView && progress > 0.1;
-      if (shouldShow !== showingCourtyard) {
-        showingCourtyard = shouldShow;
-        setShowCourtyard(shouldShow);
-      }
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
-    const observe = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      window.removeEventListener("scroll", schedule);
-      if (entry.isIntersecting && !reduced.matches) window.addEventListener("scroll", schedule, { passive: true });
-      schedule();
-    });
-    const refresh = () => { observe.unobserve(node); observe.observe(node); schedule(); };
-    observe.observe(node);
-    reduced.addEventListener("change", refresh);
-    window.addEventListener("resize", schedule);
-    paint();
-    return () => {
-      cancelAnimationFrame(frame);
-      observe.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      reduced.removeEventListener("change", refresh);
-    };
-  }, [fromScroll]);
-
-  return (
-    <div className="entrance-panorama">
-      <div ref={stage} className="entry-door-scene" style={{
-        "--wide-entrance": `url("${doorway.entrance}")`,
-        "--small-entrance": `url("${doorway.mobileEntrance}")`,
-      } as CSSProperties}>
-        <picture>
-          <source media="(max-width: 760px)" srcSet={doorway.mobileEntrance} />
-          <Image unoptimized src={doorway.entrance} width={1920} height={1280} loading="eager" fetchPriority="high" alt="The carved wooden doors at Jaman’s garden entrance in Shobhagpura" className="entry-original" />
-        </picture>
-        <div className="entry-glimpse" aria-hidden="true" style={{ backgroundImage: `url("${doorway.courtyard}")` }}>
-          {showCourtyard && <SilentFilm film={films.welcome} />}
-        </div>
-        <i className="door-wing wing-left" aria-hidden="true" />
-        <i className="door-wing wing-right" aria-hidden="true" />
-      </div>
     </div>
   );
 }

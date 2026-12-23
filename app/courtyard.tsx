@@ -2,18 +2,13 @@ import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { directions, hero, photos, restaurant, sections } from "../content/homepage";
 import { films } from "../content/media";
-import { EntryVisual, SilentFilm } from "./courtyard-motion";
+import { OpeningFilm, SilentFilm } from "./courtyard-motion";
 
 export function CourtyardEntry() {
   return (
     <section id="top" className="courtyard-entry" aria-labelledby="hero-title">
       <div className="entry-stage">
-        <div className="entry-gate" aria-hidden="true">
-          <span className="gate-lintel" />
-          <span className="gate-jamb gate-jamb-left" />
-          <span className="gate-jamb gate-jamb-right" />
-        </div>
-        <EntryVisual />
+        <div className="entry-picture" id="entry-view"><OpeningFilm /></div>
         <div className="entry-caption">
           <div className="entry-title">
             <h1 id="hero-title">{hero.title}</h1>
