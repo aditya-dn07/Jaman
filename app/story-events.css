@@ -1,0 +1,104 @@
+.family-story {
+  padding:clamp(42px,5vw,82px) var(--gutter);
+  color:var(--garden-green);
+  background-color:var(--fired-clay);
+  background-image:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb, var(--udaipur-ivory) 4%, transparent) 3px 4px),
+                   repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb, var(--garden-green) 5%, transparent) 4px 5px);
+}
+.family-book {
+  max-width:1180px; margin:auto; padding:5px 5px 0; background:var(--garden-green);
+  border-radius:5px 5px 3px 3px; box-shadow:0 14px 36px var(--shadow);
+}
+.book-spread {
+  position:relative; isolation:isolate;
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr auto;
+  grid-template-areas:"heading prints" "passages prints" "action prints";
+  column-gap:clamp(60px,8vw,124px);
+  padding:clamp(34px,3.8vw,64px) clamp(32px,4.5vw,74px);
+  background:linear-gradient(90deg,transparent 46%,color-mix(in srgb, var(--garden-green) 14%, transparent) 49.5%,color-mix(in srgb, var(--garden-green) 32%, transparent) 49.93%,transparent 54%), var(--udaipur-ivory);
+  border-bottom:4px double var(--line);
+}
+.book-spread::before {
+  content:""; position:absolute; top:0; right:7.5%; width:22px; height:37px;
+  background:var(--fired-clay); clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);
+}
+.book-heading { grid-area:heading; align-self:start; }
+.book-heading .eyebrow { color:var(--fired-clay); margin-bottom:16px; }
+.book-heading h2 { max-width:17ch; font-size:clamp(2.8rem,4.25vw,4.6rem); line-height:.96; font-weight:500; }
+.book-heading em { display:block; color:var(--fired-clay); font-weight:400; }
+.book-passages { grid-area:passages; display:grid; align-self:center; padding-block:clamp(20px,2.1vw,32px); }
+.book-passages li { grid-area:1 / 1; }
+.book-passages li[aria-hidden="true"] { visibility:hidden; }
+.book-passages h3 { font-size:clamp(1.6rem,2.05vw,2.2rem); }
+.book-passages p { font-size:1rem; line-height:1.58; margin-top:8px; max-width:45ch; color:var(--garden-green); }
+.book-action { grid-area:action; }
+.book-prints { position:relative; grid-area:prints; min-height:clamp(340px,29vw,445px); align-self:stretch; }
+.mounted-print { position:absolute; border:clamp(5px,.6vw,9px) solid var(--udaipur-ivory); background:var(--udaipur-ivory); box-shadow:1px 3px 9px var(--shadow); }
+.mounted-print img { object-fit:cover; }
+.main-print { inset:4% 14% 6% 1%; transform:rotate(-3deg); border-bottom-width:30px; }
+.main-print figcaption { position:absolute; top:100%; left:2px; padding-top:5px; font:500 italic .93rem/1.1 var(--font-display),Georgia,serif; color:var(--garden-green); }
+.detail-print { inset:auto -1% 0 auto; width:39%; aspect-ratio:1.06; transform:rotate(5deg); border-width:5px; }
+.chapter-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:none; margin:0; padding:0; }
+.chapter-index label { position:relative; cursor:pointer; min-width:0; }
+.chapter-selector { min-height:55px; height:100%; padding:10px; display:flex; align-items:center; justify-content:center; gap:10px; color:var(--udaipur-ivory); border-top:3px solid transparent; font:500 clamp(1.04rem,1.55vw,1.42rem)/1.1 var(--font-display),Georgia,serif; }
+.chapter-selector:hover { border-color:currentColor; }
+.chapter-number { font:700 .65rem/1 var(--font-body),sans-serif; color:inherit; letter-spacing:.09em; }
+.chapter-index input:checked + .chapter-selector { background:var(--button-face); color:var(--button-ink); border-color:var(--fired-clay); }
+.chapter-index input:focus-visible + .chapter-selector { outline:2px solid currentColor; outline-offset:-5px; }
+
+.programme { background:var(--fired-clay); color:var(--udaipur-ivory); padding:clamp(43px,5.2vw,86px) var(--gutter); }
+.evening-programme { width:min(100%,1380px); margin:auto; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(294px,.87fr); gap:clamp(24px,3.4vw,58px); align-items:center; }
+.concert-scene { position:relative; isolation:isolate; min-height:clamp(475px,34vw,580px); display:flex; align-items:end; background:var(--garden-green); }
+.concert-photo { position:absolute; z-index:-2; inset:0 0 18%; }
+.concert-photo img { object-position:56% 43%; }
+.concert-scene::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(0deg,var(--garden-green) 0%,var(--garden-green) 19%,color-mix(in srgb, var(--garden-green) 94%, transparent) 31%,color-mix(in srgb, var(--garden-green) 44%, transparent) 49%,transparent 68%); }
+.concert-heading { padding:clamp(24px,2.7vw,46px); }
+.concert-heading h2 { max-width:23ch; font-size:clamp(2.9rem,3.85vw,4.5rem); line-height:.97; font-weight:500; }
+.concert-heading em { display:block; font-weight:400; color:var(--udaipur-ivory); }
+.concert-heading p { max-width:52ch; margin-top:15px; color:var(--udaipur-ivory); font-size:clamp(.94rem,1.1vw,1.04rem); }
+.event-ticket {
+  position:relative; color:var(--garden-green); background:var(--udaipur-ivory); padding:clamp(25px,2.4vw,39px) clamp(20px,2.6vw,42px) 0;
+  box-shadow:inset 0 0 0 5px var(--udaipur-ivory),inset 0 0 0 6px color-mix(in srgb, var(--fired-clay) 58%, transparent),0 9px 20px var(--shadow);
+  text-align:center;
+}
+.event-ticket .eyebrow { justify-content:center; color:var(--fired-clay); margin-bottom:16px; }
+.ticket-list li { padding:clamp(9px,.95vw,16px) 0; }
+.ticket-list li + li::before { content:""; display:block; width:5px; height:5px; margin:-3px auto 12px; transform:rotate(45deg); background:var(--fired-clay); }
+.ticket-list h3 { color:var(--garden-green); font-size:clamp(1.85rem,2.35vw,2.8rem); line-height:1; font-weight:500; }
+.ticket-list p { margin:6px auto 0; max-width:34ch; color:var(--garden-green); font-size:.94rem; line-height:1.45; }
+.ticket-booking { position:relative; margin:15px calc(-1 * clamp(20px,2.6vw,42px)) 0; padding:18px 18px 23px; border-top:1px dashed var(--fired-clay); }
+.ticket-booking::before,.ticket-booking::after { content:""; position:absolute; top:-8px; width:16px; height:16px; border-radius:50%; background:var(--fired-clay); }
+.ticket-booking::before { left:-8px; }
+.ticket-booking::after { right:-8px; }
+.ticket-booking .schedule-link { margin:0; }
+.ticket-booking .schedule-link p { color:var(--garden-green); font-size:.83rem; }
+.ticket-booking .button { margin-top:8px; }
+@media (max-width:900px) and (min-width:701px) {
+  .book-spread { padding-inline:30px; column-gap:50px; }
+}
+@media (max-width:760px) {
+  .programme { padding:32px max(15px,4.5vw) 40px; }
+  .evening-programme { grid-template-columns:1fr; gap:19px; max-width:550px; }
+  .concert-scene { min-height:clamp(365px,78vw,470px); }
+  .concert-heading { padding:21px; }
+  .concert-heading h2 { font-size:clamp(2.3rem,8.5vw,3.3rem); }
+  .concert-heading p { margin-top:10px; line-height:1.5; }
+  .concert-photo { bottom:25%; }
+  .concert-scene::before { background:linear-gradient(0deg,var(--garden-green) 0 25%,color-mix(in srgb, var(--garden-green) 85%, transparent) 39%,color-mix(in srgb, var(--garden-green) 38%, transparent) 52%,transparent 70%); }
+  .event-ticket { margin-inline:9px; }
+}
+@media (max-width:700px) {
+  .family-story { padding:32px max(12px,3.5vw) 39px; }
+  .family-book { max-width:530px; }
+  .book-spread { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto; grid-template-areas:"heading" "prints" "passages" "action"; gap:0; padding:25px 20px 22px; background:var(--udaipur-ivory); }
+  .book-heading .eyebrow { margin-bottom:11px; }
+  .book-heading h2 { max-width:19ch; font-size:clamp(2.12rem,7.9vw,3.2rem); }
+  .book-prints { min-height:0; height:clamp(195px,53vw,272px); width:min(94%,345px); justify-self:center; margin:15px 0 3px; }
+  .main-print { inset:3% 21% 4% 2%; border-width:5px 5px 24px; }
+  .main-print figcaption { font-size:.76rem; padding-top:4px; }
+  .detail-print { right:1%; width:36%; }
+  .book-passages { padding:14px 0 16px; }
+  .book-passages h3 { font-size:1.72rem; }
+  .book-passages p { font-size:.92rem; line-height:1.5; margin-top:6px; }
+  .chapter-selector { min-height:63px; flex-direction:column; gap:5px; padding:7px 3px 9px; text-align:center; font-size:1.04rem; }
+}
