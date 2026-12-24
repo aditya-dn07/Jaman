@@ -65,3 +65,47 @@ The four original files were retrieved from public reel links with yt-dlp. The w
 | --- | --- |
 | `courtyard-overture.mp4` and opening still `courtyard-overture.webp` | Dining at the arch (8.00 s), sunlight through leaves (13.20 s) and courtyard chairs (5.25 s) from the [courtyard reel](https://www.instagram.com/reel/DhCwMHqBt_w/), followed by candlelight (14.56 s) and musicians (13.19 s) from [Numaish](https://www.instagram.com/reel/Dg-CGPnBBA4/). |
 | `tea-overture.mp4` and opening still `tea-overture.webp` | Tea service (0.15 s) from the [tea reel](https://www.instagram.com/reel/DejRMihh73T/), spices (12.03 s) and the pan (29.60 s) from the [family kitchen reel](https://www.instagram.com/reel/Df13j1FPuHB/), followed by tea service (16.00 s). |
+
+## Homepage versions (/v1 to /v5)
+
+Files in `public/media/versions/`. Every photograph carries the same light colour grade (calmer greens, warmer light, deeper blacks); nothing in them was added or removed. The Instagram photographs were retrieved from Jaman’s public posts on 24 December 2026.
+
+| File | Source |
+| --- | --- |
+| `newspaper.webp` | [Post](https://www.instagram.com/p/DhNMWDRO_MT/) |
+| `friends.webp` | [Post](https://www.instagram.com/p/Dg2SQD7uPZh/) |
+| `tray.webp` | [Post](https://www.instagram.com/p/DgkVlcdEj3r/) |
+| `table.webp` | [Post](https://www.instagram.com/p/DgfJUcGuMT_/) |
+| `kebab.webp` | [Post](https://www.instagram.com/p/DgpfL4QEhAC/) |
+| `baithak.webp` | Photograph cropped from the [Sufi Baithak poster](https://www.instagram.com/p/DhQHmr6IDDN/) |
+| `naan.webp`, `galouti.webp` | Photographs on [jaman.in](https://jaman.in/gallery) |
+| `room.webp` | `arches-and-cane.webp` |
+| `evening.webp` | `dining-room.webp` |
+| `bench.webp` | `garden-table.webp` |
+| `two.webp`, `cane.webp`, `under.webp`, `plating.webp`, `thali.webp` | `table-for-two.webp`, `cane-chair.webp`, `table-beneath-the-tree.webp`, `plating-in-the-garden.webp`, `sharing-thali.webp` |
+| `paneer.webp`, `dal.webp`, `seekh.webp`, `bhuna.webp`, `biryani.webp`, `momos.webp`, `keema.webp` | The matching dish photographs in `public/media/` |
+| `samosa.webp` | `snacks-to-share.webp` in `public/media/`, unchanged |
+| `thali-cut.webp` | The round platter cut out of `sharing-thali.webp`; the food is unchanged |
+| `rasoi.mp4`, `rasoi.webp` | Silent edit of the [family kitchen reel](https://www.instagram.com/reel/Df13j1FPuHB/) |
+| `numaish.mp4`, `numaish.webp` | Silent edit of the [Numaish reel](https://www.instagram.com/reel/Dg-CGPnBBA4/) |
+
+Drawn for these pages, not photographed: the Udaipur skyline (`udaipur.svg`, `udaipur-night.webp`), the line drawings (`tree.svg`, `music.svg`, `handi.svg`), the painted jamun tree, boughs, leaves and peacock (`jamun-*.webp`, `bough-*.webp`, `leaf-*.webp`, `peacock.webp`) and the cloth (`bandhej.webp`, `bandhej-small.webp`, `leheriya.webp`). The skyline is an artist's impression of the city, not a view from the restaurant.
+
+Fonts in `app/(versions)/_fonts/` are Libre Caslon Condensed, Forum and Hanken Grotesk from Google Fonts, each under the SIL Open Font License included beside it.
+
+### Added for /v1 (the laid table) and /v4 (a day in the garden)
+
+| File | Source |
+| --- | --- |
+| `dish-biryani.webp`, `dish-bhuna.webp`, `dish-sliders.webp`, `dish-samosa.webp`, `dish-drink.webp` | Cut out of `biryani.webp`, `bhuna-chicken.webp`, `keema-pao-sliders.webp`, `snacks-to-share.webp` and `red-drink.webp`. The food and crockery are unchanged; only the soft shadow beneath is painted |
+| `table.svg` | Drawn for this site: cane chairs, printed cloth, crockery, lantern and jamun spray. The flower on the cloth is based on the one in the logo |
+| `plaster.webp` | Terracotta plaster texture made for this site, after the covers of Jaman’s Instagram highlights |
+| `garden.webp`, `garden-lights.webp`, `bank.webp` | Painted for this site: the jamun tree, the table beneath it, the peacock, the lamps and the grass |
+
+### Added for /v5 (one day on the garden wall)
+
+| File | Source |
+| --- | --- |
+| `leaf-shade.webp`, `jaali-shade.webp` | Drawn for this site: the shadows of jamun leaves and a stone lattice, used to light the wall behind the page |
+
+The cusped arches and the brass lantern are drawn in code (`app/(versions)/v5/arch.tsx`); the lantern follows the ones in the Sufi Baithak photograph. /v4 and /v5 also use `garden-at-night.webp`, listed above, as it is.

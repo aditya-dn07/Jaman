@@ -110,6 +110,7 @@
 .performance-screen { grid-area:1/1/3; align-self:center; }
 .performance-screen .film-frame { aspect-ratio:1.5; }
 .performance-note { grid-area:2/2; align-self:start; margin-top:18px; }
+.performance-note > .button { margin-top:22px; }
 .schedule-link { margin-top:19px; }
 .schedule-link .button { margin-top:9px; }
 .schedule-link p { font-size:.86rem; color:inherit; }

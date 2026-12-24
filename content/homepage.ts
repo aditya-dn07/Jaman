@@ -17,8 +17,9 @@ export const restaurant = {
   facebook: "https://www.facebook.com/Jaman.udp/",
   zomato: "https://zomato.onelink.me/xqzv/l3cqtwuk",
   swiggy: "https://www.swiggy.com/menu/563504?source=sharing",
-  musicSchedule: null as string | null,
-  eventsSchedule: null as string | null,
+  // Dates are announced on Instagram until there is a schedule page.
+  musicSchedule: "https://www.instagram.com/jaman.udaipur/" as string | null,
+  eventsSchedule: "https://www.instagram.com/jaman.udaipur/" as string | null,
 };
 
 export const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Jaman, ${restaurant.address}`)}`;

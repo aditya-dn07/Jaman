@@ -1,0 +1,18 @@
+.view { position: absolute; z-index: -2; inset: 0; background: linear-gradient(#0a4f9c, #2a74b8 48%, #b8dce6 64%, #3f7d8f 65%, #2c5b45 79%, #1c3a27); }
+.view canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; }
+.view canvas[data-ready] { opacity: 1; }
+.view svg { position: absolute; bottom: 30%; width: 100%; color: #0d2f4d; }
+
+.dial { --part: 0; position: relative; display: grid; grid-template-columns: 1fr 1fr; color: var(--moon); }
+.dial > span { font-size: .95rem; line-height: 1.3; text-align: left; }
+.dial > span:last-child { text-align: right; }
+.dial .now { position: absolute; bottom: calc(100% - 6px); left: calc(100% * var(--part)); transform: translateX(calc(-100% * var(--part))); font: italic 1.6rem/1 var(--font-display), serif; white-space: nowrap; }
+.now::before { content: attr(data-time); }
+.dial input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: grab; touch-action: pan-y; }
+.dial input:active { cursor: grabbing; }
+.dial input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #8fc6e4, #f6d58d 42%, #f08a4b 56%, #7466ad 68%, #9fb0ea); }
+.dial input::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #8fc6e4, #f6d58d 42%, #f08a4b 56%, #7466ad 68%, #9fb0ea); }
+.dial input::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -11.5px; border: 0; border-radius: 50%; background: #ffd274; box-shadow: 0 0 0 5px rgb(255 210 116 / .26), 0 0 24px 4px rgb(255 196 84 / .7); appearance: none; transition: background .8s, box-shadow .8s; }
+.dial input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #ffd274; box-shadow: 0 0 0 5px rgb(255 210 116 / .26), 0 0 24px 4px rgb(255 196 84 / .7); }
+.dial[data-night="true"] input::-webkit-slider-thumb { background: radial-gradient(circle at 34% 40%, transparent 9.5px, #f3ead9 10.5px); box-shadow: 0 0 20px 1px rgb(200 210 255 / .4); }
+.dial[data-night="true"] input::-moz-range-thumb { background: radial-gradient(circle at 34% 40%, transparent 9.5px, #f3ead9 10.5px); box-shadow: 0 0 20px 1px rgb(200 210 255 / .4); }

@@ -1,0 +1,13 @@
+.wall { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+
+/* the sun goes down this line as the page is read, and comes back as the moon */
+.rail { --part: 0; position: fixed; z-index: 12; top: 20vh; right: clamp(16px, 1.45vw, 28px); width: 1px; height: 60vh; background: currentColor; background: color-mix(in srgb, currentColor 42%, transparent); pointer-events: none; }
+.rail i { position: absolute; top: calc(100% * var(--part)); left: -11px; width: 23px; height: 23px; margin-top: -11px; border-radius: 50%; background: radial-gradient(circle, #fffbe4 20%, #ffd45e 58%, #f09a25); box-shadow: 0 0 0 5px rgb(246 178 62 / .3), 0 0 26px 6px rgb(255 190 80 / .75); transition: background 1s, box-shadow 1s; }
+.rail::after { content: attr(data-time); position: absolute; top: calc(100% * var(--part)); right: 20px; transform: translateY(-50%); font: 400 1.16rem/1 var(--font-caslon), serif; white-space: nowrap; }
+:global([data-night="true"]) > .rail i { background: radial-gradient(circle at 32% 40%, transparent 9px, #f8ecd4 10px); box-shadow: 0 0 22px 2px rgb(210 200 255 / .36); }
+
+@media (max-width: 1000px) {
+  .rail { top: auto; right: 0; bottom: 58px; left: 0; width: auto; height: 1px; }
+  .rail i { top: -10px; left: calc(14px + (100% - 48px) * var(--part)); width: 20px; height: 20px; margin: 0; }
+  .rail::after { top: auto; right: auto; bottom: 18px; left: calc(10px + (100% - 90px) * var(--part)); padding: 7px 10px 6px; border-radius: 20px; background: var(--chip); font-size: 1.06rem; transform: none; transition: background .8s; }
+}

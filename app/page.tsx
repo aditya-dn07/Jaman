@@ -235,7 +235,7 @@ export default function Homepage() {
               </dl>
             </div>
             <div className="visit-bottom">
-              <p className="delivery">Order delivery on <a href={restaurant.zomato}>Zomato</a> or <a href={restaurant.swiggy}>Swiggy</a>. Call us to enquire about takeaway.</p>
+              <p className="delivery">Order through <a href={restaurant.zomato}>Zomato</a> or <a href={restaurant.swiggy}>Swiggy</a>. Call us to enquire about takeaway.</p>
               <div className="actions"><a className="button button-filled" href={restaurant.booking}>Book a Table</a><a className="button button-outline" href={restaurant.phones[0].href}>Call Jaman<Phone size={15} aria-hidden="true" /></a></div>
             </div>
           </div>
