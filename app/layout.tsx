@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { restaurant } from "../content/homepage";
+import { VersionsDropdown } from "./versions-dropdown";
 import "./styles.css";
 
 const serif = localFont({
@@ -42,7 +43,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <VersionsDropdown />
+      </body>
     </html>
   );
 }

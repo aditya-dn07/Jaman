@@ -1,0 +1,94 @@
+.dropdown {
+  --edge: clamp(12px, 2vw, 24px);
+  --right: max(var(--edge), env(safe-area-inset-right));
+  --masthead-height: 96px;
+  --top: calc(var(--masthead-height) + 8px + env(safe-area-inset-top));
+  --trigger-height: 44px;
+  --highlight: #f2d38e;
+}
+
+.dropdown[data-home="true"] {
+  --masthead-height: 86px;
+}
+
+.trigger,
+.panel {
+  position: fixed;
+  inset: var(--top) var(--right) auto auto;
+  border: 1px solid var(--line);
+  color: var(--udaipur-ivory);
+  background: var(--garden-green);
+  box-shadow: 0 4px 20px var(--shadow);
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+.trigger {
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--trigger-height);
+  padding-inline: 14px;
+  border-color: var(--garden-green);
+  border-radius: 100px;
+  color: var(--garden-green);
+  background: var(--highlight);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline-color: var(--highlight);
+  box-shadow: 0 0 0 3px var(--garden-green);
+}
+
+.dropdown:has(.panel:popover-open) .trigger svg {
+  rotate: 180deg;
+}
+
+.panel {
+  top: calc(var(--top) + var(--trigger-height) + 8px);
+  width: 10rem;
+  max-height: calc(100dvh - var(--top) - var(--trigger-height) - 20px - env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  border-radius: 12px;
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 10px;
+  border-radius: 6px;
+}
+
+.panel a:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.panel a[aria-current="page"] {
+  color: var(--garden-green);
+  background: var(--highlight);
+  font-weight: 700;
+}
+
+.panel a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .dropdown[data-home="true"] {
+    --masthead-height: 64px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dropdown {
+    --masthead-height: 74px;
+  }
+}
