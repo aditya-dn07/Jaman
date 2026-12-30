@@ -4,7 +4,7 @@ export { events, faq, farewell, kitchen, menu, moments, music, navigation, story
 
 export const hero = {
   ...heroCopy,
-  lines: ["Serenity Beneath the Tree", "Flavours That Feel Like Home"],
+  lines: ["Serenity Beneath", "the Tree, Flavours", "That Feel Like Home"],
 };
 
 export const escape = { ...escapeCopy, label: "Around the Table" };

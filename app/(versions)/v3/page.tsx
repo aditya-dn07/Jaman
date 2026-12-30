@@ -15,7 +15,7 @@ function Platter({ eager = false }: { eager?: boolean }) {
   return (
     <div className={s.platter}>
       <Image src="/media/versions/thali-cut.webp" alt={eager ? "A round platter of curries, breads, rice and samosas to share, on red bandhej silk" : ""}
-        width={1400} height={1400} sizes="(max-width: 800px) 118vw, 54vw" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />
+        width={1400} height={1400} sizes={eager ? "(max-width: 800px) 92vw, 42vw" : "(max-width: 800px) 118vw, 54vw"} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />
     </div>
   );
 }
@@ -37,14 +37,16 @@ export default function Page() {
       <main id="main">
         <section id="top">
           <Progress className={s.hero} from={0} to={0}>
-            <h1>{hero.h1}</h1>
-            <h2>{hero.lines.map((line) => <span key={line}>{line} </span>)}</h2>
-            <Platter eager />
-            <p>{hero.copy}</p>
-            <div className={s.actions}>
-              <a className={s.button} href={links.book}>Book a Table</a>
-              <a className={s.textLink} href={links.menu}>View Menu</a>
+            <div className={s.heroIntro}>
+              <h1>{hero.h1}</h1>
+              <h2>{hero.lines.map((line) => <span key={line}>{line} </span>)}</h2>
+              <p>{hero.copy}</p>
+              <div className={s.actions}>
+                <a className={s.button} href={links.book}>Book a Table</a>
+                <a className={s.textLink} href={links.menu}>View Menu</a>
+              </div>
             </div>
+            <Platter eager />
           </Progress>
         </section>
         <div className={s.border} />
