@@ -7,7 +7,7 @@
 .page h2 { max-width: 24ch; letter-spacing: -.02em; text-wrap: balance; color: var(--maroon); }
 .page h3 { letter-spacing: -.01em; }
 .page p { max-width: 54ch; text-wrap: pretty; }
-.heading > p { max-width: none; margin-bottom: clamp(12px, 1.3vw, 18px); font-size: var(--eyebrow-size); font-weight: 500; }
+.heading > p, .heroIntro > h1 { max-width: none; margin-bottom: clamp(12px, 1.3vw, 18px); font-family: inherit; font-size: var(--eyebrow-size); font-weight: 500; line-height: inherit; }
 .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--content-gap) var(--gap); align-items: end; }
 .row > .button { justify-self: end; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
@@ -55,12 +55,6 @@
     radial-gradient(ellipse at 69% 53%, transparent 20%, rgb(38 4 10 / .45) 100%);
 }
 .heroIntro { position: relative; z-index: 2; }
-.hero h1 {
-  margin-bottom: clamp(16px, 1.5vw, 24px);
-  font-family: var(--font-hanken), sans-serif;
-  font-size: clamp(1rem, 1.3vw, 1.3125rem);
-  line-height: 1.35;
-}
 .hero h2 {
   max-width: none;
   font-size: clamp(2.75rem, min(5.15vw, 11.5svh), 6.25rem);
@@ -77,11 +71,9 @@
   width: min(100%, clamp(380px, calc(100svh - 144px), 760px));
   translate: none;
 }
-.heroIntro > p { max-width: 47ch; margin-top: clamp(18px, 2vw, 32px); font-size: clamp(1rem, 1.4vw, 1.375rem); line-height: 1.55; }
-.hero .actions { margin-top: clamp(22px, 2.5vw, 40px); column-gap: clamp(20px, 2.8vw, 46px); font-size: clamp(1rem, 1.3vw, 1.25rem); }
-.hero .actions .button { min-height: clamp(54px, 4vw, 62px); padding-inline: clamp(24px, 2.7vw, 44px); }
-.hero .button, .farewell .button { background: var(--cream); color: var(--maroon); box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--maroon); }
-.hero .button:hover, .farewell .button:hover { background: var(--haldi); box-shadow: inset 0 0 0 4px var(--haldi), inset 0 0 0 5px var(--maroon); }
+.heroIntro > p, .heroIntro > .actions { margin-top: var(--content-gap); }
+.farewell .button { background: var(--cream); color: var(--maroon); box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--maroon); }
+.farewell .button:hover { background: var(--haldi); box-shadow: inset 0 0 0 4px var(--haldi), inset 0 0 0 5px var(--maroon); }
 
 .welcome {
   display: grid;
