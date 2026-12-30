@@ -7,7 +7,6 @@ import { useId, useRef } from "react";
 import styles from "./versions-dropdown.module.css";
 
 const versions = [
-  { href: "/", label: "Homepage" },
   { href: "/v1", label: "Version 1" },
   { href: "/v2", label: "Version 2" },
   { href: "/v3", label: "Version 3" },
