@@ -4,8 +4,7 @@ export { events, faq, farewell, kitchen, menu, moments, music, navigation, story
 
 export const hero = {
   ...heroCopy,
-  // Version 3 sets the title in two blocks around the platter.
-  lines: ["Serenity Beneath", "the\u00a0Tree, Flavours That\u00a0Feel Like\u00a0Home"],
+  lines: ["Serenity Beneath the Tree", "Flavours That Feel Like Home"],
 };
 
 export const escape = { ...escapeCopy, label: "Around the Table" };

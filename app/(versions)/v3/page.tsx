@@ -51,7 +51,7 @@ export default function Page() {
 
         <section className={s.welcome}>
           <Heading {...welcome} />
-          <Photo name="room" className={s.welcomePhoto} sizes="(max-width: 900px) 100vw, 56vw" drift />
+          <Photo name="room" className={s.welcomePhoto} sizes="(max-width: 900px) 100vw, 56vw" position="center bottom" />
           <div>
             <p>{welcome.copy}</p>
             <a className={s.textLink} href="#visit">{welcome.cta}</a>
